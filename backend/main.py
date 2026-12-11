@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 from io import BytesIO
@@ -13,6 +14,17 @@ app = FastAPI(
     title="Glagolitica API",
     description="API for handwritten Glagolitic character recognition",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 predictor = GlagoliticaPredictor()

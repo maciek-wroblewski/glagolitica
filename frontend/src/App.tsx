@@ -1,122 +1,281 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useRef, useState } from "react";
+
+type Prediction = {
+  class: string;
+  confidence: number;
+  probabilities: Record<string, number>;
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [prediction, setPrediction] = useState<Prediction | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const getCanvasCoordinates = (
+    event: React.PointerEvent<HTMLCanvasElement>
+  ) => {
+    const canvas = canvasRef.current!;
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: (event.clientX - rect.left) * (canvas.width / rect.width),
+      y: (event.clientY - rect.top) * (canvas.height / rect.height),
+    };
+  };
+
+  const startDrawing = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    canvas.setPointerCapture(event.pointerId);
+
+    const { x, y } = getCanvasCoordinates(event);
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#20202a";
+  };
+
+  const draw = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (event.buttons !== 1) return;
+
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const { x, y } = getCanvasCoordinates(event);
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  };
+
+  const clearCanvas = () => {
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    setPrediction(null);
+    setError("");
+  };
+
+  const recognizeSymbol = async () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    setLoading(true);
+    setError("");
+    setPrediction(null);
+
+    try {
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = canvas.width;
+      exportCanvas.height = canvas.height;
+
+      const exportCtx = exportCanvas.getContext("2d");
+
+      if (!exportCtx) {
+        throw new Error("Could not prepare image for recognition.");
+      }
+
+      exportCtx.fillStyle = "#FFFFFF";
+      exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      exportCtx.drawImage(canvas, 0, 0);
+
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        exportCanvas.toBlob((result) => {
+          if (result) resolve(result);
+          else reject(new Error("Could not export canvas image."));
+        }, "image/png");
+      });
+
+      const formData = new FormData();
+      formData.append("file", blob, "symbol.png");
+
+      const response = await fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.detail || "Recognition failed.");
+      }
+
+      const result: Prediction = await response.json();
+      setPrediction(result);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const sortedProbabilities = prediction
+    ? Object.entries(prediction.probabilities).sort(
+        (a, b) => b[1] - a[1]
+      )
+    : [];
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="min-h-screen bg-[#0b1020] text-[#e7e8ed]">
+      <header className="border-b border-[#293249] bg-[#0e1425]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#8e7955] bg-[#1a2235] text-2xl text-[#c5a875]">
+              G
+            </div>
+            <div>
+              <h1 className="text-xl font-semibold tracking-[0.2em]">
+                GLAGOLITICA
+              </h1>
+              <p className="text-xs tracking-wider text-[#8994aa]">
+                ANCIENT SCRIPT RECOGNITION
+              </p>
+            </div>
+          </div>
+
+          <span className="hidden text-xs tracking-widest text-[#7f8ba3] sm:block">
+            DECIPHER THE FORGOTTEN
+          </span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-14">
+        <section className="mb-12 text-center">
+          <p className="mb-3 text-xs font-semibold tracking-[0.35em] text-[#b99a65]">
+            THE ART OF DECIPHERING
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <h2 className="mb-4 text-4xl font-semibold tracking-wide sm:text-5xl">
+            Discover the forgotten script
+          </h2>
+          <p className="mx-auto max-w-xl text-sm leading-7 text-[#929db2]">
+            Draw a symbol below and let the machine uncover
+            its meaning.
+          </p>
+        </section>
 
-      <div className="ticks"></div>
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <section className="rounded-xl border border-[#303b52] bg-[#131b2d] p-5 shadow-2xl shadow-black/20">
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="text-sm font-semibold tracking-widest">
+                DRAWING CANVAS
+              </h3>
+              <span className="text-xs text-[#7f8ba3]">
+                Draw with your mouse
+              </span>
+            </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <div className="overflow-hidden rounded-lg border border-[#b8b2a5] bg-[#dedbd2]">
+              <canvas
+                ref={canvasRef}
+                width={900}
+                height={500}
+                className="block h-[280px] w-full touch-none cursor-crosshair sm:h-[340px]"
+                onPointerDown={startDrawing}
+                onPointerMove={draw}
+              />
+            </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <button
+                onClick={clearCanvas}
+                className="rounded-lg border border-[#414d63] px-5 py-3 text-sm text-[#b5bfd0] transition hover:border-[#b99a65] hover:text-white"
+              >
+                Clear canvas
+              </button>
+
+              <button
+                onClick={recognizeSymbol}
+                disabled={loading}
+                className="rounded-lg bg-[#b99a65] px-7 py-3 text-sm font-bold tracking-wider text-[#171923] transition hover:bg-[#d0b47f] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {loading ? "DECIPHERING..." : "RECOGNIZE SYMBOL"}
+              </button>
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-[#303b52] bg-[#131b2d] p-5">
+            <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-[#b99a65]">
+              RECOGNITION RESULT
+            </p>
+
+            {prediction ? (
+              <>
+                <div className="mb-6 rounded-lg border border-[#414d63] bg-[#0e1425] p-5 text-center">
+                  <p className="mb-2 text-xs tracking-widest text-[#8994aa]">
+                    DETECTED CHARACTER
+                  </p>
+                  <p className="text-6xl font-semibold text-[#d3b47c]">
+                    {prediction.class}
+                  </p>
+                  <p className="mt-3 text-sm text-[#aeb8c9]">
+                    {(prediction.confidence * 100).toFixed(2)}% confidence
+                  </p>
+                </div>
+
+                <h4 className="mb-4 text-xs font-semibold tracking-widest text-[#929db2]">
+                  CLASS PROBABILITIES
+                </h4>
+
+                <div className="space-y-3">
+                  {sortedProbabilities.map(([name, value]) => (
+                    <div key={name}>
+                      <div className="mb-1 flex justify-between text-xs">
+                        <span className="text-[#c3cada]">{name}</span>
+                        <span className="text-[#8994aa]">
+                          {(value * 100).toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-[#303b52]">
+                        <div
+                          className="h-full rounded-full bg-[#b99a65]"
+                          style={{ width: `${value * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
+                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#414d63] text-2xl text-[#b99a65]">
+                  ?
+                </div>
+                <p className="mb-2 text-sm font-medium text-[#c3cada]">
+                  No symbol deciphered yet
+                </p>
+                <p className="max-w-[230px] text-xs leading-6 text-[#7f8ba3]">
+                  Your recognition results will appear here after
+                  submitting a drawing.
+                </p>
+              </div>
+            )}
+
+            {error && (
+              <p className="mt-4 rounded-lg border border-red-900 bg-red-950/40 p-3 text-sm text-red-300">
+                {error}
+              </p>
+            )}
+          </section>
+        </div>
+
+        <footer className="mt-14 border-t border-[#293249] pt-6 text-center">
+          <p className="text-xs tracking-[0.2em] text-[#66738c]">
+            GLAGOLITICA
+          </p>
+        </footer>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
