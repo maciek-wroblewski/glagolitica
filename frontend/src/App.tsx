@@ -131,21 +131,17 @@ function App() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#8e7955] bg-[#1a2235] text-2xl text-[#c5a875]">
-              G
+              <img src="/logo.png" alt="Glagolitica logo" className="h-11 w-11 object-contain"/>
             </div>
             <div>
               <h1 className="text-xl font-semibold tracking-[0.2em]">
                 GLAGOLITICA
               </h1>
               <p className="text-xs tracking-wider text-[#8994aa]">
-                ANCIENT SCRIPT RECOGNITION
+                GLAGOLITIC CHARACTER RECOGNITION
               </p>
             </div>
           </div>
-
-          <span className="hidden text-xs tracking-widest text-[#7f8ba3] sm:block">
-            DECIPHER THE FORGOTTEN
-          </span>
         </div>
       </header>
 
@@ -158,8 +154,7 @@ function App() {
             Discover the forgotten script
           </h2>
           <p className="mx-auto max-w-xl text-sm leading-7 text-[#929db2]">
-            Draw a symbol below and let the machine uncover
-            its meaning.
+            Draw a symbol below and let the application uncover its Latin counterpart.
           </p>
         </section>
 
