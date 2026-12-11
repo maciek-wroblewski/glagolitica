@@ -9,7 +9,7 @@ classes = sorted(DATA_DIR.iterdir())
 
 fig, axes = plt.subplots(
     len(classes),
-    15,
+    30,
     figsize=(18, 12)
 )
 
@@ -17,7 +17,7 @@ for row, folder in enumerate(classes):
 
     images = sorted(folder.glob("*.png"))
 
-    for col in range(15):
+    for col in range(30):
 
         ax = axes[row, col]
 
