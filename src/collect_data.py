@@ -19,7 +19,7 @@ CLASSES = [
     {"id": 8, "label": "Z",         "glyph": "\u2C08"},
     {"id": 9, "label": "I",         "glyph": "\u2C09"},
     {"id": 10, "label": "I_PLAIN",  "glyph": "\u2C0B"},
-    {"id": 11, "label": "DJERVI", "glyph": "\u2C0C"},
+    {"id": 11, "label": "DJERVI",   "glyph": "\u2C0C"},
     {"id": 12, "label": "K",        "glyph": "\u2C0D"},
     {"id": 13, "label": "L",        "glyph": "\u2C0E"},
     {"id": 14, "label": "M",        "glyph": "\u2C0F"},
