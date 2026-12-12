@@ -6,6 +6,43 @@ type Prediction = {
   probabilities: Record<string, number>;
 };
 
+
+const UNICODE_GLYPHS: Record<string, string> = {
+  A: "\u2C00",
+  B: "\u2C01",
+  V: "\u2C02",
+  G: "\u2C03",
+  D: "\u2C04",
+  E: "\u2C05",
+  ZH: "\u2C06",
+  DZ: "\u2C07",
+  Z: "\u2C08",
+  I: "\u2C09",
+  I_PLAIN: "\u2C0B",
+  DJERVI: "\u2C0C",
+  K: "\u2C0D",
+  L: "\u2C0E",
+  M: "\u2C0F",
+  N: "\u2C10",
+  O: "\u2C11",
+  P: "\u2C12",
+  R: "\u2C13",
+  S: "\u2C14",
+  T: "\u2C15",
+  U: "\u2C16",
+  F: "\u2C17",
+  H: "\u2C18",
+  OMEGA: "\u2C19",
+  SHTA: "\u2C1B",
+  TSI: "\u2C1C",
+  CHRIVI: "\u2C1D",
+  SHA: "\u2C1E",
+  YERU: "\u2C1F",
+  YATI: "\u2C21",
+  YU: "\u2C23",
+};
+
+
 function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [prediction, setPrediction] = useState<Prediction | null>(null);
@@ -151,12 +188,12 @@ function App() {
             Discover the forgotten script
           </h2>
           <p className="mx-auto max-w-xl text-sm leading-7 text-[#929db2]">
-            Draw a symbol below and let the application uncover its Latin counterpart.
+            Draw a symbol below and let the application uncover its meaning.
           </p>
         </section>
 
-        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-          <section className="rounded-xl border border-[#303b52] bg-[#131b2d] p-5 shadow-2xl shadow-black/20">
+            <div className="grid items-stretch gap-6 lg:grid-cols-[1.5fr_1fr]">
+            <section className="flex h-[620px] min-h-0 flex-col rounded-xl border border-[#303b52] bg-[#131b2d] p-5 shadow-2xl shadow-black/20">
             <div className="mb-5 flex items-center justify-between">
               <h3 className="text-sm font-semibold tracking-widest">
                 DRAWING CANVAS
@@ -166,12 +203,12 @@ function App() {
               </span>
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-[#b8b2a5] bg-[#dedbd2]">
+            <div className="min-h-0 flex-1 overflow-hidden rounded-lg border border-[#b8b2a5] bg-[#dedbd2]">
               <canvas
                 ref={canvasRef}
                 width={900}
                 height={500}
-                className="block h-[280px] w-full touch-none cursor-crosshair sm:h-[340px]"
+                className="block h-full w-full touch-none cursor-crosshair"
                 onPointerDown={startDrawing}
                 onPointerMove={draw}
               />
@@ -195,7 +232,7 @@ function App() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#303b52] bg-[#131b2d] p-5">
+          <section className="flex h-[620px] min-h-0 flex-col rounded-xl border border-[#303b52] bg-[#131b2d] p-5">
             <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-[#b99a65]">
               RECOGNITION RESULT
             </p>
@@ -206,9 +243,26 @@ function App() {
                   <p className="mb-2 text-xs tracking-widest text-[#8994aa]">
                     DETECTED CHARACTER
                   </p>
+                  
                   <p className="text-6xl font-semibold text-[#d3b47c]">
                     {prediction.class}
                   </p>
+
+                  <div className="mt-4 border-t border-[#303b52] pt-4">
+                    <p className="mb-2 text-xs tracking-widest text-[#8994aa]">
+                      UNICODE REFERENCE
+                    </p>
+
+                    <p className="font-serif text-5xl text-[#d3b47c]">
+                      {UNICODE_GLYPHS[prediction.class] || "—"}
+                    </p>
+
+                    <p className="mt-2 text-[10px] leading-5 text-[#718098]">
+                      Unicode reference glyph. Its appearance may differ
+                      from the angular variant used by this application.
+                    </p>
+                  </div>
+
                   <p className="mt-3 text-sm text-[#aeb8c9]">
                     {(prediction.confidence * 100).toFixed(2)}% confidence
                   </p>
@@ -218,7 +272,7 @@ function App() {
                   CLASS PROBABILITIES
                 </h4>
 
-                <div className="space-y-3">
+                <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-2 custom-scrollbar">
                   {sortedProbabilities.map(([name, value]) => (
                     <div key={name}>
                       <div className="mb-1 flex justify-between text-xs">
@@ -295,7 +349,7 @@ function App() {
                 <p className="text-sm leading-7 text-[#aeb8c9]">
                   Draw a symbol on the canvas and a convolutional
                   neural network will analyze its shape and predict
-                  its corresponding Latin character.
+                  its meaning.
                 </p>
               </div>
 
