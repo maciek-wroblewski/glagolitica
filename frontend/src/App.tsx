@@ -147,9 +147,6 @@ function App() {
 
       <main className="mx-auto max-w-6xl px-6 py-14">
         <section className="mb-12 text-center">
-          <p className="mb-3 text-xs font-semibold tracking-[0.35em] text-[#b99a65]">
-            THE ART OF DECIPHERING
-          </p>
           <h2 className="mb-4 text-4xl font-semibold tracking-wide sm:text-5xl">
             Discover the forgotten script
           </h2>

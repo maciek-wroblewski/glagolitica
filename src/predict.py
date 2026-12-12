@@ -25,7 +25,7 @@ class GlagoliticaPredictor:
             "cuda" if torch.cuda.is_available() else "cpu"
         )
 
-        self.model = GlagoliticaCNN(num_classes=10).to(self.device)
+        self.model = GlagoliticaCNN(num_classes=20).to(self.device)
 
         self.model.load_state_dict(
             torch.load(

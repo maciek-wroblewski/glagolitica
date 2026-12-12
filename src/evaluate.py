@@ -24,7 +24,7 @@ def main():
 
     _, _, test_loader = get_dataloaders(batch_size=16)
 
-    model = GlagoliticaCNN(num_classes=10).to(device)
+    model = GlagoliticaCNN(num_classes=20).to(device)
     model.load_state_dict(
         torch.load(model_path, map_location=device, weights_only=True)
     )
@@ -55,7 +55,7 @@ def main():
     print(classification_report(
         all_labels,
         all_predictions,
-        labels=list(range(10)),
+        labels=list(range(20)),
         target_names=CLASS_NAMES,
         zero_division=0
     ))
@@ -71,7 +71,7 @@ def main():
         display_labels=CLASS_NAMES
     )
 
-    fig, ax = plt.subplots(figsize=(10, 8))
+    fig, ax = plt.subplots(figsize=(20, 8))
     display.plot(ax=ax, cmap="Blues", values_format="d")
     plt.title("Confusion Matrix")
     plt.tight_layout()
