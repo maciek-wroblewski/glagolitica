@@ -13,6 +13,9 @@ CLASS_NAMES = [
     "E", "ZH", "DZ", "Z", "I",
     "I_PLAIN", "DJERVI", "K", "L", "M",
     "N", "O", "P", "R", "S",
+    "T", "U", "F", "H", "OMEGA",
+    "SHTA", "TSI", "CHRIVI", "SHA", "YERU",
+    "YATI", "YU",
 ]
 
 
