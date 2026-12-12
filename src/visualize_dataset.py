@@ -17,7 +17,7 @@ for row, folder in enumerate(classes):
 
     images = sorted(folder.glob("*.png"))
 
-    for col in range(30):
+    for col in range(40):
 
         ax = axes[row, col]
 

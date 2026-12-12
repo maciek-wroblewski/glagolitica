@@ -3,7 +3,7 @@ from tkinter import messagebox
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-SAMPLES_PER_CLASS = 30
+SAMPLES_PER_CLASS = 40
 CANVAS_SIZE = 280
 BRUSH_SIZE = 8
 
