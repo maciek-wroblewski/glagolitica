@@ -10,7 +10,9 @@ from dataset import get_dataloaders
 
 CLASS_NAMES = [
     "A", "B", "V", "G", "D",
-    "E", "ZH", "DZ", "Z", "I"
+    "E", "ZH", "DZ", "Z", "I",
+    "I_PLAIN", "DJERVI", "K", "L", "M",
+    "N", "O", "P", "R", "S",
 ]
 
 
@@ -61,7 +63,7 @@ def main():
     cm = confusion_matrix(
         all_labels,
         all_predictions,
-        labels=list(range(10))
+        labels=list(range(20))
     )
 
     display = ConfusionMatrixDisplay(

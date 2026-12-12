@@ -62,7 +62,7 @@ def main():
         batch_size=BATCH_SIZE
     )
 
-    model = GlagoliticaCNN(num_classes=10).to(device)
+    model = GlagoliticaCNN(num_classes=20).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(

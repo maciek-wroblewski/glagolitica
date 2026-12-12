@@ -10,7 +10,9 @@ from dataset import preprocess_image, test_transform
 
 CLASS_NAMES = [
     "A", "B", "V", "G", "D",
-    "E", "ZH", "DZ", "Z", "I"
+    "E", "ZH", "DZ", "Z", "I",
+    "I_PLAIN", "DJERVI", "K", "L", "M",
+    "N", "O", "P", "R", "S",
 ]
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

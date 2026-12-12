@@ -8,17 +8,29 @@ CANVAS_SIZE = 280
 BRUSH_SIZE = 8
 
 CLASSES = [
-    {"id": 0, "label": "A",  "glyph": "\u2C00"},
-    {"id": 1, "label": "B",  "glyph": "\u2C01"},
-    {"id": 2, "label": "V",  "glyph": "\u2C02"},
-    {"id": 3, "label": "G",  "glyph": "\u2C03"},
-    {"id": 4, "label": "D",  "glyph": "\u2C04"},
-    {"id": 5, "label": "E",  "glyph": "\u2C05"},
-    {"id": 6, "label": "ZH", "glyph": "\u2C06"},
-    {"id": 7, "label": "DZ", "glyph": "\u2C07"},
-    {"id": 8, "label": "Z",  "glyph": "\u2C08"},
-    {"id": 9, "label": "I",  "glyph": "\u2C09"},
+    {"id": 0, "label": "A",         "glyph": "\u2C00"},
+    {"id": 1, "label": "B",         "glyph": "\u2C01"},
+    {"id": 2, "label": "V",         "glyph": "\u2C02"},
+    {"id": 3, "label": "G",         "glyph": "\u2C03"},
+    {"id": 4, "label": "D",         "glyph": "\u2C04"},
+    {"id": 5, "label": "E",         "glyph": "\u2C05"},
+    {"id": 6, "label": "ZH",        "glyph": "\u2C06"},
+    {"id": 7, "label": "DZ",        "glyph": "\u2C07"},
+    {"id": 8, "label": "Z",         "glyph": "\u2C08"},
+    {"id": 9, "label": "I",         "glyph": "\u2C09"},
+    {"id": 10, "label": "I_PLAIN",  "glyph": "\u2C0B"},
+    {"id": 11, "label": "DJERVI", "glyph": "\u2C0C"},
+    {"id": 12, "label": "K",        "glyph": "\u2C0D"},
+    {"id": 13, "label": "L",        "glyph": "\u2C0E"},
+    {"id": 14, "label": "M",        "glyph": "\u2C0F"},
+    {"id": 15, "label": "N",        "glyph": "\u2C10"},
+    {"id": 16, "label": "O",        "glyph": "\u2C11"},
+    {"id": 17, "label": "P",        "glyph": "\u2C12"},
+    {"id": 18, "label": "R",        "glyph": "\u2C13"},
+    {"id": 19, "label": "S",        "glyph": "\u2C14"},
+
 ]
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data" / "raw"
