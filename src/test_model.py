@@ -3,7 +3,7 @@ import torch
 from model import GlagoliticaCNN
 
 
-model = GlagoliticaCNN(num_classes=20)
+model = GlagoliticaCNN(num_classes=32)
 
 x = torch.randn(16, 1, 64, 64)
 

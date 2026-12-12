@@ -28,6 +28,23 @@ CLASSES = [
     {"id": 17, "label": "P",        "glyph": "\u2C12"},
     {"id": 18, "label": "R",        "glyph": "\u2C13"},
     {"id": 19, "label": "S",        "glyph": "\u2C14"},
+    {"id": 20, "label": "T",        "glyph": "\u2C15"},
+    {"id": 21, "label": "U",        "glyph": "\u2C16"},
+    {"id": 22, "label": "F",        "glyph": "\u2C17"},
+    {"id": 23, "label": "H",        "glyph": "\u2C18"},
+    {"id": 24, "label": "OMEGA",    "glyph": "\u2C19"},
+    {"id": 25, "label": "SHTA",     "glyph": "\u2C1B"},
+    {"id": 26, "label": "TSI",      "glyph": "\u2C1C"},
+    {"id": 27, "label": "CHRIVI",   "glyph": "\u2C1D"},
+    {"id": 28, "label": "SHA",      "glyph": "\u2C1E"},
+    {"id": 29, "label": "YERU",     "glyph": "\u2C1F"},
+    {"id": 30, "label": "YATI",     "glyph": "\u2C21"},
+    {"id": 31, "label": "YU",       "glyph": "\u2C23"},
+
+
+
+
+
 
 ]
 

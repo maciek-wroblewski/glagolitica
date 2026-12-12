@@ -34,7 +34,7 @@ class ConvBlock(nn.Module):
 
 class GlagoliticaCNN(nn.Module):
 
-    def __init__(self, num_classes=20):
+    def __init__(self, num_classes=32):
 
         super().__init__()
 
