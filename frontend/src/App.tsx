@@ -260,6 +260,61 @@ function App() {
           </section>
         </div>
 
+        <section className="mt-8 rounded-xl border border-[#303b52] bg-[#131b2d] p-5 shadow-2xl shadow-black/20 sm:p-7">
+          <div className="mb-6">
+            <h3 className="text-sm font-semibold tracking-[0.2em] text-[#b99a65]">
+              HOW DOES IT WORK?
+            </h3>
+          </div>
+
+          <div className="grid items-center gap-8 md:grid-cols-2">
+            <div className="overflow-hidden rounded-lg border border-[#414d63] bg-[#dedbd2] p-3">
+              <img
+                src="/Glagolitic1.png"
+                alt="Angular Glagolitic alphabet reference chart"
+                className="mx-auto max-h-[420px] w-full object-contain"
+              />
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h4 className="mb-2 text-lg font-semibold text-[#e7e8ed]">
+                  The Angular Glagolitic Script
+                </h4>
+                <p className="text-sm leading-7 text-[#aeb8c9]">
+                  Glagolitica recognizes characters from the Angular
+                  Glagolitic script, a distinctive variant of the
+                  historical Glagolitic alphabet.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="mb-2 text-lg font-semibold text-[#e7e8ed]">
+                  How recognition works
+                </h4>
+                <p className="text-sm leading-7 text-[#aeb8c9]">
+                  Draw a symbol on the canvas and a convolutional
+                  neural network will analyze its shape and predict
+                  its corresponding Latin character.
+                </p>
+              </div>
+
+              <div className="border-l-2 border-[#b99a65] pl-4">
+                <h4 className="mb-2 text-sm font-semibold tracking-wider text-[#d3b47c]">
+                  IMPORTANT NOTE
+                </h4>
+                <p className="text-sm leading-7 text-[#aeb8c9]">
+                  The application is specifically trained to
+                  recognize Angular Glagolitic characters.
+                  The rounded variant of Glagolitic is not currently
+                  supported, as its symbols have different shapes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
         <footer className="mt-14 border-t border-[#293249] pt-6 text-center">
           <p className="text-xs tracking-[0.2em] text-[#66738c]">
             GLAGOLITICA
